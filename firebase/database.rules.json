@@ -1,0 +1,102 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".validate": "newData.hasChildren(['name', 'email', 'createdAt']) && !newData.hasChild('password') && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 100 && newData.child('email').isString() && newData.child('createdAt').isNumber() && (!data.exists() || newData.child('createdAt').val() === data.child('createdAt').val()) && (!newData.hasChild('onboardingCompleted') || newData.child('onboardingCompleted').isBoolean())",
+          "$other": {
+            ".validate": false
+          },
+          "name": { ".validate": true },
+          "email": { ".validate": true },
+          "createdAt": { ".validate": true },
+          "onboardingCompleted": { ".validate": true }
+        },
+        "preferences": {
+          ".validate": "newData.hasChildren(['preferredAQIStandard', 'preferredUnits']) && (newData.child('preferredAQIStandard').val() === 'US' || newData.child('preferredAQIStandard').val() === 'IN' || newData.child('preferredAQIStandard').val() === 'EU') && (newData.child('preferredUnits').val() === 'metric' || newData.child('preferredUnits').val() === 'imperial')"
+        },
+        "locations": {
+          "$locationId": {
+            ".validate": "newData.hasChildren(['name', 'latitude', 'longitude']) && newData.child('name').isString() && newData.child('name').val().length <= 120 && newData.child('latitude').isNumber() && newData.child('latitude').val() >= -90 && newData.child('latitude').val() <= 90 && newData.child('longitude').isNumber() && newData.child('longitude').val() >= -180 && newData.child('longitude').val() <= 180"
+          }
+        },
+        "dashboard": {
+          ".validate": "newData.hasChildren(['widgets', 'updatedAt']) && newData.child('updatedAt').isNumber()"
+        },
+        "indoorMeasurements": {
+          ".indexOn": ["measuredAt", "room"],
+          "$measurementId": {
+            ".validate": "newData.hasChildren(['room', 'measuredAt']) && newData.child('room').isString() && newData.child('measuredAt').isNumber()"
+          }
+        },
+        "purifiers": {
+          "$purifierId": {
+            ".validate": "newData.hasChildren(['brand', 'model', 'filterType']) && newData.child('brand').isString() && newData.child('model').isString()"
+          }
+        },
+        "exposureLogs": {
+          ".indexOn": ["loggedAt", "activity"],
+          "$logId": {
+            ".validate": "newData.hasChildren(['activity', 'durationMinutes', 'environment', 'loggedAt']) && newData.child('activity').isString() && newData.child('durationMinutes').isNumber() && newData.child('durationMinutes').val() >= 1 && newData.child('durationMinutes').val() <= 1440 && (newData.child('environment').val() === 'indoor' || newData.child('environment').val() === 'outdoor')"
+          }
+        },
+        "family": {
+          "$memberId": {
+            ".validate": "newData.hasChildren(['name', 'ageRange']) && newData.child('name').isString() && (newData.child('ageRange').val() === 'child' || newData.child('ageRange').val() === 'teen' || newData.child('ageRange').val() === 'adult' || newData.child('ageRange').val() === 'senior')"
+          }
+        },
+        "alerts": {
+          "$alertId": {
+            ".validate": "newData.hasChildren(['name', 'enabled', 'createdAt']) && newData.child('name').isString() && newData.child('enabled').isBoolean()"
+          }
+        },
+        "notifications": {
+          ".indexOn": ["createdAt", "read"]
+        },
+        "aiBriefings": {
+          ".indexOn": ["date", "createdAt"]
+        },
+        "aiChats": {
+          ".indexOn": ["createdAt"]
+        },
+        "savedRoutes": {
+          "$routeId": {
+            ".validate": "newData.hasChildren(['name', 'startLat', 'startLon', 'endLat', 'endLon', 'travelMode'])"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "airQuality": {
+      "locations": {
+        ".read": "auth != null",
+        ".write": false,
+        "$locationId": {
+          "history": {
+            ".indexOn": ["measuredAt"]
+          }
+        }
+      }
+    },
+    "weather": {
+      "locations": {
+        ".read": "auth != null",
+        ".write": false
+      }
+    },
+    "communityReports": {
+      ".read": "auth != null",
+      ".indexOn": ["createdAt", "moderationStatus", "type"],
+      "$reportId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('userId').val() === auth.uid) || (data.exists() && data.child('userId').val() === auth.uid && (!newData.exists() || newData.child('userId').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['type', 'description', 'latitude', 'longitude', 'createdAt', 'moderationStatus', 'userId']) && (newData.child('type').val() === 'construction_dust' || newData.child('type').val() === 'waste_burning' || newData.child('type').val() === 'traffic_congestion' || newData.child('type').val() === 'industrial_smoke' || newData.child('type').val() === 'fire' || newData.child('type').val() === 'other') && newData.child('description').isString() && newData.child('description').val().length >= 5 && newData.child('description').val().length <= 500 && newData.child('latitude').isNumber() && newData.child('latitude').val() >= -90 && newData.child('latitude').val() <= 90 && newData.child('longitude').isNumber() && newData.child('longitude').val() >= -180 && newData.child('longitude').val() <= 180 && newData.child('createdAt').isNumber() && (!data.exists() || newData.child('createdAt').val() === data.child('createdAt').val()) && (newData.child('moderationStatus').val() === 'approved' || newData.child('moderationStatus').val() === 'pending') && (!data.exists() || newData.child('moderationStatus').val() === data.child('moderationStatus').val()) && (!newData.hasChild('imageUrl') || (newData.child('imageUrl').isString() && newData.child('imageUrl').val().beginsWith('https://')))"
+      }
+    }
+  }
+}

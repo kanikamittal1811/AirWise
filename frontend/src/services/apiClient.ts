@@ -1,6 +1,13 @@
 import { auth, isDevAuthBypass } from '../lib/firebase';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL;
+const isLocalhostUrl =
+  typeof configuredBaseUrl === 'string' &&
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(configuredBaseUrl);
+const BASE_URL =
+  import.meta.env.PROD && isLocalhostUrl
+    ? '/api/v1'
+    : configuredBaseUrl || '/api/v1';
 
 export class ApiError extends Error {
   constructor(

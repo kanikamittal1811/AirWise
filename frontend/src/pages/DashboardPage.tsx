@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowDown,
   ArrowUp,
-  Bell,
   Eye,
   EyeOff,
   Home,
@@ -37,7 +36,6 @@ import type {
   ActivityRecommendation,
   AIBriefing,
   AirQualityForecastPoint,
-  AlertRule,
   DashboardConfig,
   DashboardWidget,
   ExposureLog,
@@ -126,11 +124,6 @@ export function DashboardPage() {
   const { data: familyData } = useQuery({
     queryKey: ['family'],
     queryFn: () => apiRequest<{ members: FamilyMember[] }>('/family'),
-  });
-
-  const { data: alertsData } = useQuery({
-    queryKey: ['alerts'],
-    queryFn: () => apiRequest<{ alerts: AlertRule[] }>('/alerts'),
   });
 
   const { data: exposureData } = useQuery({
@@ -304,22 +297,6 @@ export function DashboardPage() {
             <CardContent>
               <p className="text-sm text-slate-700">
                 {(familyData?.members ?? []).length} household profile(s) configured.
-              </p>
-            </CardContent>
-          </Card>
-        );
-      case 'alerts':
-        return (
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Bell className="h-4 w-4 text-sky-700" aria-hidden="true" />
-                Active Alerts
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-slate-700">
-                {(alertsData?.alerts ?? []).filter((a) => a.enabled).length} active alert rule(s).
               </p>
             </CardContent>
           </Card>

@@ -46,9 +46,9 @@ const FEATURES = [
   },
   {
     icon: Users,
-    title: 'Family Profiles & Custom Alerts',
+    title: 'Family Profiles',
     description:
-      'Tailor recommendations for children, older adults, or sensitive family members, and set alerts for sudden air-quality changes.',
+      'Tailor guidance for children, older adults, or sensitive family members based on their activities and sensitivities.',
   },
   {
     icon: ShieldCheck,
@@ -219,8 +219,8 @@ export function HomePage() {
               Ready to make cleaner-air choices effortless?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-sky-100 sm:text-base">
-              Join AirWise to get daily briefings, activity timing, indoor tracking, and custom
-              alerts for your household.
+              Join AirWise to get daily briefings, activity timing, indoor tracking, and
+              personalized guidance for your household.
             </p>
             <div className="mt-6">
               <Link to={ctaPath}>

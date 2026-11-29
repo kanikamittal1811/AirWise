@@ -19,7 +19,6 @@ export const DEFAULT_DASHBOARD_CONFIG: DashboardConfig = {
     { id: 'smart-window', type: 'smart-window', position: 4, visible: true, size: 'md' },
     { id: 'activity-recommendations', type: 'activity-recommendations', position: 5, visible: true, size: 'md' },
     { id: 'indoor-air', type: 'indoor-air', position: 6, visible: true, size: 'md' },
-    { id: 'alerts', type: 'alerts', position: 7, visible: true, size: 'sm' },
   ],
   updatedAt: Date.now(),
 };

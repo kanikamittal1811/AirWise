@@ -61,15 +61,12 @@ describe('Feature-based integration workflows (MSW)', () => {
     expect(await screen.findByText('Current AQI is 32 (Good). Outdoor conditions are favorable.')).toBeInTheDocument();
   });
 
-  it('updates preferences and creates alerts on SettingsPage', async () => {
+  it('updates preferences on SettingsPage', async () => {
     const user = userEvent.setup();
     renderWithProviders(<SettingsPage />, { signedInDev: true });
 
     await user.selectOptions(screen.getByLabelText(/Preferred AQI Standard/i), 'EU');
     await user.click(screen.getByRole('button', { name: /Save Preferences/i }));
     expect(await screen.findByRole('status')).toHaveTextContent('Preferences saved.');
-
-    await user.click(screen.getByRole('button', { name: /Add Alert/i }));
-    expect(await screen.findByText(/Created alert/i)).toBeInTheDocument();
   });
 });

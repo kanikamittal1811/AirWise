@@ -75,7 +75,6 @@ export const aiDashboardBuilderSchema = z.object({
           'daily-briefing',
           'exposure-history',
           'family-summary',
-          'alerts',
           'smart-window',
         ]),
         position: z.number().int().min(0),
@@ -352,7 +351,6 @@ export async function generateDashboardLayoutFromPrompt(
       prioritized.push('indoor-air', 'smart-window', 'pm25-chart');
     }
     if (lower.includes('family')) prioritized.push('family-summary');
-    if (lower.includes('alert')) prioritized.push('alerts');
     prioritized.push('daily-briefing');
 
     const unique = Array.from(new Set(prioritized));
@@ -374,7 +372,7 @@ export async function generateDashboardLayoutFromPrompt(
       model: env.GEMINI_MODEL,
       contents: `Select and order dashboard widgets for this user request: "${safePrompt}".
 Allowed widget types ONLY:
-"aqi-overview", "aqi-trend", "pm25-chart", "pm10-chart", "weather", "activity-recommendations", "indoor-air", "daily-briefing", "exposure-history", "family-summary", "alerts", "smart-window".
+"aqi-overview", "aqi-trend", "pm25-chart", "pm10-chart", "weather", "activity-recommendations", "indoor-air", "daily-briefing", "exposure-history", "family-summary", "smart-window".
 Return JSON: { "widgets": [{ "id": string, "type": WidgetType, "position": number, "visible": true, "size": "sm"|"md"|"lg" }], "rationale": string }`,
       config: {
         systemInstruction: AIRWISE_SYSTEM_PROMPT,

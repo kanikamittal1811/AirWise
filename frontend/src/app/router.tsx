@@ -45,7 +45,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/ai-assistant': 'AI Assistant — AirWise',
   '/family': 'Family Profiles — AirWise',
   '/impact': 'Exposure Journal — AirWise',
-  '/settings': 'Settings & Alerts — AirWise',
+  '/settings': 'Settings — AirWise',
   '/onboarding': 'Onboarding — AirWise',
 };
 

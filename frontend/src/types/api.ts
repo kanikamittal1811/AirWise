@@ -87,7 +87,6 @@ export type WidgetType =
   | 'daily-briefing'
   | 'exposure-history'
   | 'family-summary'
-  | 'alerts'
   | 'smart-window';
 
 export interface DashboardWidget {

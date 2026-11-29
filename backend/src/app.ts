@@ -22,6 +22,9 @@ import { weatherRouter } from './modules/weather/weatherRoutes.js';
 export function createApp() {
   const app = express();
 
+  if (process.env.VERCEL || env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+  }
   app.disable('x-powered-by');
   app.use(
     helmet({
@@ -50,9 +53,19 @@ export function createApp() {
       ? ['Content-Type', 'Authorization']
       : ['Content-Type', 'Authorization', 'x-dev-user-id'];
 
+  const corsOrigins = env.CORS_ORIGIN.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (process.env.VERCEL_URL) {
+    corsOrigins.push(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    corsOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(',').map((s) => s.trim()),
+      origin: corsOrigins,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders,
       credentials: true,
